@@ -13,9 +13,10 @@ This project follows a dataset-oriented versioning scheme:
 
 This release improves HarvestStat Africa’s data coverage, boundary consistency, and harmonization. Changes include new and backfilled records, selected re-ingestion of country datasets, and limited corrections or standardization of administrative names, crop names, and values. For most applications, users should use v1.2 as the most complete and current version of the dataset, while consulting the country-specific notes below when comparing results with earlier versions.
 
-- **Row counts:** 203,125 (v1.0) → 217,487 (v1.2) | Net +14,362 rows
-- **Changes:** 36,800 rows added · 22,438 rows removed · 2,939 rows with revised values (>5%)
+- **Row counts:** 203,125 (v1.0) → 217,475 (v1.2) | Net +14,350 rows
+- **Changes:** 38,412 rows added · 24,062 rows removed · 13,420 rows with revised values (>5%)
 - **Countries affected:** Angola, Benin, Burkina Faso, Ethiopia, Kenya, Lesotho, Malawi, Mozambique, Somalia, South Africa, South Sudan, Sudan, Zambia
+- **Updates since the 2026-05-18 build:** the Malawi harmonization and a Kenya Annual-season harvest-year correction (see the country notes). The 2026-05-18 build had 217,487 rows (36,800 added · 22,438 removed · 2,939 revised).
 
 ### Boundary file
 
@@ -41,9 +42,9 @@ Ethiopia's restructuring updates FNIDs from the `ET2014A…` series to `ET2021R�
 | Benin | New rows only | 1995–2023 |
 | Burkina Faso | New rows + removed rows + value revisions† | 1984–2023 |
 | Ethiopia | New rows + removed rows | 1993–2022 |
-| Kenya | New rows only | 2006–2011 |
+| Kenya | New rows + Annual-season harvest-year correction | 1965–2023 |
 | Lesotho | New rows only | 2023–2024 |
-| Malawi | New rows only | 2024 |
+| Malawi | New rows + relabelled and removed rows + minor value revisions | 1984–2024 |
 | Mozambique | Removed rows only | 2002–2022 |
 | Somalia | New rows + removed rows (re-ingestion) | 1995–2026 |
 | South Africa | New rows + value revisions | 1979–2025 |
@@ -105,6 +106,8 @@ The previously missing **2006–2011** subnational annual record is now filled (
 ([#94](https://github.com/HarvestStat/HarvestStat-Africa/issues/94),
 [#96](https://github.com/HarvestStat/HarvestStat-Africa/pull/96)).
 
+**Annual-season correction (2026-09-29).** A residual one-year offset in the Annual season's harvest year, left by an earlier fix to the two-year growing season, was corrected. Relative to the 2026-05-18 build, 1,774 Annual-season rows have different harvest-year keys (the row count is unchanged) and 11,014 Annual-season values changed by more than 5%.
+
 
 
 ### Lesotho
@@ -113,7 +116,13 @@ Small forward extension only. Five crops gain 2023; Maize, Sorghum, and Wheat ad
 
 
 ### Malawi
-Single new row: Maize 2024.
+From 2018 the Ministry of Agriculture reports under `Annual` / `All (PS)` instead of `Main` / `Rainfed (PS)`. To keep each series continuous, these records are now labelled `Main` / `Rainfed (PS)`: **542 rows** relabelled with values unchanged (harvest years 2018–2023; 532 `Annual` / `All (PS)` and 10 `Main` / `irrigated` sole records). In 2018–2020 both conventions sometimes report the same district, crop and year; there the `Main` / `Rainfed (PS)` row is kept and the other is dropped (**12 rows**: 9 `Annual` / `All (PS)` and 3 `Main` / `irrigated`; for Maize, Dowa and Ntcheu 2020 and Phalombe 2018). An `Annual` row with no `Main` / `Rainfed (PS)` counterpart is kept (79 district-crop-years, 14 of them Maize). Users who filter on `season_name` or `crop_production_system` should expect `Annual` and `All (PS)` no longer to appear for Malawi.
+
+**Maize 2024** is added for 26 of the 28 districts (the source marks Nkhotakota and Salima as not available). Lilongwe's 2024 production (19,638,802 t in the source) is withheld because it disagrees with the district's own area and yield (about 722,500 t implied); its area is kept. Yield is recomputed as production / area, so the source's 2024 yields, which are in kg/ha for 20 districts, are not used.
+
+28 `Groundnuts (In Shell)` values for 1984–1997 in Mulanje and Phalombe changed (area and production by −2% to +8%) as a side effect of the relabelling; the raw data are unchanged.
+
+Net: 11,998 (v1.0) → 12,012 (v1.2) rows.
 
 
 
